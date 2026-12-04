@@ -1,0 +1,6 @@
+[build.environment]
+  # Next.js 16 Turbopack serializes build-time env vars into .next/cache/turbopack/*.sst,
+  # triggering false-positive secret scan failures even though cache files are not deployed.
+  SECRETS_SCAN_OMIT_PATHS = ".next/cache/**,.netlify/.next/cache/**"
+  # Public NEXT_PUBLIC_* vars are intentionally inlined into client bundles by Next.js.
+  SECRETS_SCAN_OMIT_KEYS = "NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY,NEXT_PUBLIC_APP_LOCALE,NEXT_PUBLIC_SITE_URL"
